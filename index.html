@@ -167,15 +167,6 @@
     .portrait-frame:hover .portrait-photo {
       filter: grayscale(100%) contrast(1.2);
     }
-
-    /* Discord Status Pulse Ring */
-    @keyframes statusPulse {
-      0%, 100% { transform: scale(1); opacity: 0.85; }
-      50% { transform: scale(1.65); opacity: 0; }
-    }
-    .status-pulse {
-      animation: statusPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    }
   </style>
 </head>
 <body class="selection:bg-neutral-500 selection:text-white">
@@ -294,7 +285,7 @@
               Explore My Skills
             </a>
             <a href="#contact" data-i18n="ctaConnect" class="btn-ghost rounded px-6 py-3.5 text-sm font-medium">
-              Connect &amp; Live Discord
+              Connect With Me
             </a>
           </div>
         </div>
@@ -545,185 +536,104 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- SECTION 4: CONTACT CHANNELS & LIVE DISCORD RICH PRESENCE  -->
+    <!-- SECTION 4: CONTACT CHANNELS                               -->
     <!-- ========================================================= -->
     <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-8 pt-20 pb-14 sm:pt-28">
       <div class="mb-12">
         <span data-i18n="contactEyebrow" class="font-mono text-xs uppercase tracking-monowide block mb-2" style="color: var(--text-secondary);">
-          [ 03 — DIRECT CHANNELS &amp; TELEMETRY ]
+          [ 03 — DIRECT CHANNELS ]
         </span>
         <h2 data-i18n="contactTitle" class="text-3xl sm:text-5xl font-bold tracking-tightest">
           Connect With Mustx
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-16 hairline-b">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pb-16 hairline-b">
         
-        <!-- Left 7 Columns: Gmail, Instagram, TikTok, Discord, GitHub -->
-        <div class="lg:col-span-7 space-y-3">
-          
-          <!-- Gmail Row (with one-click Copy) -->
-          <div class="hairline-all rounded-md p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4" style="background-color: var(--bg-elevated);">
-            <div class="flex items-center gap-3.5">
-              <div class="w-10 h-10 rounded hairline-all flex items-center justify-center shrink-0" style="background-color: var(--bg-primary);">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              </div>
-              <div>
-                <span class="font-mono text-[11px] uppercase tracking-monowide block" style="color: var(--text-secondary);">GMAIL</span>
-                <a href="mailto:mustxdev@gmail.com" class="font-mono font-mono-ltr text-sm sm:text-base font-medium hover:underline">
-                  mustxdev@gmail.com
-                </a>
-              </div>
+        <!-- Gmail Row (Full-width primary channel with one-click Copy) -->
+        <div class="md:col-span-2 hairline-all rounded-md p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4" style="background-color: var(--bg-elevated);">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded hairline-all flex items-center justify-center shrink-0" style="background-color: var(--bg-primary);">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             </div>
-            <button 
-              id="copyGmailBtn" 
-              type="button" 
-              onclick="copyText('mustxdev@gmail.com', 'copyGmailBtn')"
-              class="btn-ghost rounded px-3 py-1.5 font-mono text-xs uppercase tracking-monowide cursor-pointer"
-            >
-              <span data-i18n="copyBtn">COPY</span>
-            </button>
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-monowide block" style="color: var(--text-secondary);">GMAIL</span>
+              <a href="mailto:mustxdev@gmail.com" class="font-mono font-mono-ltr text-sm sm:text-base font-medium hover:underline">
+                mustxdev@gmail.com
+              </a>
+            </div>
           </div>
-
-          <!-- Instagram Row -->
-          <a href="https://www.instagram.com/mustafa.abkh0?hvrq=MWpuZDZxamNpNjhrdw%3D%3D&utm_source=qr" target="_blank" rel="noreferrer" class="hairline-all rounded-md p-4 sm:p-5 flex items-center justify-between gap-4 group" style="background-color: var(--bg-elevated);">
-            <div class="flex items-center gap-3.5">
-              <div class="w-10 h-10 rounded hairline-all flex items-center justify-center shrink-0" style="background-color: var(--bg-primary);">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-              </div>
-              <div>
-                <span class="font-mono text-[11px] uppercase tracking-monowide block" style="color: var(--text-secondary);">INSTAGRAM</span>
-                <span class="font-mono font-mono-ltr text-sm sm:text-base font-medium">@mustafa.abkh0</span>
-              </div>
-            </div>
-            <span class="btn-ghost rounded px-3 py-1.5 font-mono font-mono-ltr text-xs uppercase tracking-monowide">OPEN ↗</span>
-          </a>
-
-          <!-- TikTok Row -->
-          <a href="https://www.tiktok.com/@mchha?_r=1&_t=ZS-9BXaI3vhnWu" target="_blank" rel="noreferrer" class="hairline-all rounded-md p-4 sm:p-5 flex items-center justify-between gap-4 group" style="background-color: var(--bg-elevated);">
-            <div class="flex items-center gap-3.5">
-              <div class="w-10 h-10 rounded hairline-all flex items-center justify-center shrink-0" style="background-color: var(--bg-primary);">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
-              </div>
-              <div>
-                <span class="font-mono text-[11px] uppercase tracking-monowide block" style="color: var(--text-secondary);">TIKTOK</span>
-                <span class="font-mono font-mono-ltr text-sm sm:text-base font-medium">@mchha</span>
-              </div>
-            </div>
-            <span class="btn-ghost rounded px-3 py-1.5 font-mono font-mono-ltr text-xs uppercase tracking-monowide">OPEN ↗</span>
-          </a>
-
-          <!-- GitHub Row -->
-          <a href="https://github.com/mustxdev" target="_blank" rel="noreferrer" class="hairline-all rounded-md p-4 sm:p-5 flex items-center justify-between gap-4 group" style="background-color: var(--bg-elevated);">
-            <div class="flex items-center gap-3.5">
-              <div class="w-10 h-10 rounded hairline-all flex items-center justify-center shrink-0" style="background-color: var(--bg-primary);">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-              </div>
-              <div>
-                <span class="font-mono text-[11px] uppercase tracking-monowide block" style="color: var(--text-secondary);">GITHUB</span>
-                <span class="font-mono font-mono-ltr text-sm sm:text-base font-medium">github.com/mustxdev</span>
-              </div>
-            </div>
-            <span class="btn-ghost rounded px-3 py-1.5 font-mono font-mono-ltr text-xs uppercase tracking-monowide">OPEN ↗</span>
-          </a>
-
-          <!-- Discord Handle Row -->
-          <div class="hairline-all rounded-md p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4" style="background-color: var(--bg-elevated);">
-            <div class="flex items-center gap-3.5">
-              <div class="w-10 h-10 rounded hairline-all flex items-center justify-center shrink-0" style="background-color: var(--bg-primary);">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 9a5 5 0 0 0-5-5h-2a5 5 0 0 0-5 5v6a5 5 0 0 0 5 5h2a5 5 0 0 0 5-5V9Z"/><circle cx="9.5" cy="12" r="1" fill="currentColor"/><circle cx="14.5" cy="12" r="1" fill="currentColor"/></svg>
-              </div>
-              <div>
-                <span class="font-mono text-[11px] uppercase tracking-monowide block" style="color: var(--text-secondary);">DISCORD // ID: 237237691505311744</span>
-                <a href="https://discord.com/users/237237691505311744" target="_blank" rel="noreferrer" class="font-mono font-mono-ltr text-sm sm:text-base font-medium hover:underline">@mu6t</a>
-              </div>
-            </div>
-            <button 
-              id="copyDiscordBtn" 
-              type="button" 
-              onclick="copyText('mu6t', 'copyDiscordBtn')"
-              class="btn-ghost rounded px-3 py-1.5 font-mono text-xs uppercase tracking-monowide cursor-pointer"
-            >
-              <span data-i18n="copyBtn2">COPY</span>
-            </button>
-          </div>
+          <button 
+            id="copyGmailBtn" 
+            type="button" 
+            onclick="copyText('mustxdev@gmail.com', 'copyGmailBtn')"
+            class="btn-ghost rounded px-3 py-1.5 font-mono text-xs uppercase tracking-monowide cursor-pointer"
+          >
+            <span data-i18n="copyBtn">COPY</span>
+          </button>
         </div>
 
-        <!-- Right 5 Columns: LIVE ACTION DISCORD RICH PRESENCE CARD -->
-        <div class="lg:col-span-5">
-          <div class="rounded-md hairline-all overflow-hidden" style="background-color: var(--bg-elevated);">
-            
-            <!-- Terminal Top Bar -->
-            <div class="px-5 py-3.5 hairline-b flex items-center justify-between" style="background-color: var(--bg-primary);">
-              <div class="flex items-center gap-2 font-mono font-mono-ltr text-xs uppercase tracking-monowide">
-                <span class="relative flex h-2.5 w-2.5">
-                  <span id="discordPulseRing" class="status-pulse absolute inline-flex h-full w-full rounded-full opacity-75" style="background-color: var(--text-primary);"></span>
-                  <span id="discordStatusDot" class="relative inline-flex rounded-full h-2.5 w-2.5" style="background-color: var(--text-primary);"></span>
-                </span>
-                <span data-i18n="discordLiveHeader">DISCORD // LIVE TELEMETRY</span>
-              </div>
-              <span id="discordStatusBadge" class="font-mono font-mono-ltr text-[11px] uppercase tracking-monowide px-2 py-0.5 rounded hairline-all">
-                ONLINE
-              </span>
+        <!-- Instagram Row -->
+        <a href="https://www.instagram.com/mustafa.abkh0?hvrq=MWpuZDZxamNpNjhrdw%3D%3D&utm_source=qr" target="_blank" rel="noreferrer" class="hairline-all rounded-md p-4 sm:p-5 flex items-center justify-between gap-4 group" style="background-color: var(--bg-elevated);">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded hairline-all flex items-center justify-center shrink-0" style="background-color: var(--bg-primary);">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
             </div>
-
-            <!-- Discord User Identity & Live Activity Body -->
-            <div class="p-5 sm:p-6 space-y-6">
-              
-              <!-- User Profile Row -->
-              <div class="flex items-center gap-4">
-                <div class="relative w-14 h-14 rounded-full hairline-all flex items-center justify-center font-mono font-bold text-base shrink-0" style="background-color: var(--bg-primary);">
-                  <span>MX</span>
-                  <!-- Avatar Corner Status Dot -->
-                  <span 
-                    id="avatarCornerDot"
-                    class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full border-2" 
-                    style="background-color: var(--text-primary); border-color: var(--bg-elevated);"
-                  ></span>
-                </div>
-                <div>
-                  <h3 class="text-lg font-bold tracking-tight flex items-center gap-2">
-                    <span>Mustx</span>
-                    <span class="font-mono font-mono-ltr text-[10px] uppercase tracking-monowide px-1.5 py-0.5 rounded hairline-all" style="color: var(--text-secondary);">DEV</span>
-                  </h3>
-                  <p id="discordCustomStatus" class="text-xs font-mono mt-0.5" style="color: var(--text-secondary);">
-                    // Building resilient systems
-                  </p>
-                </div>
-              </div>
-
-              <!-- Live Pop-Out Activity Box -->
-              <div id="discordActivityBox" class="rounded p-4 hairline-all space-y-3 transition-all" style="background-color: var(--bg-primary);">
-                <div class="flex items-center justify-between">
-                  <span id="activityTypeLabel" class="font-mono text-[11px] uppercase tracking-monowide" style="color: var(--text-secondary);">
-                    WORKING ON // IDE
-                  </span>
-                  <span id="activityTimer" class="font-mono font-mono-ltr text-xs" style="color: var(--text-secondary);">
-                    01:42:19
-                  </span>
-                </div>
-
-                <div class="flex items-start gap-3.5">
-                  <!-- Dynamic Monochrome Activity Icon -->
-                  <div id="activityIconContainer" class="w-11 h-11 rounded hairline-all flex items-center justify-center shrink-0" style="background-color: var(--bg-elevated);">
-                    <!-- Filled via JS -->
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <p id="activityTitle" class="text-sm font-bold truncate">
-                      Visual Studio Code — DevSecOps Core
-                    </p>
-                    <p id="activityDetails" class="text-xs truncate mt-0.5" style="color: var(--text-secondary);">
-                      Editing main.go &amp; docker-compose.yml
-                    </p>
-                    <p id="activityState" class="font-mono text-[11px] truncate mt-1" style="color: var(--text-secondary);">
-                      Workspace: mustx-infrastructure
-                    </p>
-                  </div>
-                </div>
-              </div>
-
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-monowide block" style="color: var(--text-secondary);">INSTAGRAM</span>
+              <span class="font-mono font-mono-ltr text-sm sm:text-base font-medium">@mustafa.abkh0</span>
             </div>
           </div>
+          <span class="btn-ghost rounded px-3 py-1.5 font-mono font-mono-ltr text-xs uppercase tracking-monowide">OPEN ↗</span>
+        </a>
+
+        <!-- TikTok Row -->
+        <a href="https://www.tiktok.com/@mchha?_r=1&_t=ZS-9BXaI3vhnWu" target="_blank" rel="noreferrer" class="hairline-all rounded-md p-4 sm:p-5 flex items-center justify-between gap-4 group" style="background-color: var(--bg-elevated);">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded hairline-all flex items-center justify-center shrink-0" style="background-color: var(--bg-primary);">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-monowide block" style="color: var(--text-secondary);">TIKTOK</span>
+              <span class="font-mono font-mono-ltr text-sm sm:text-base font-medium">@mchha</span>
+            </div>
+          </div>
+          <span class="btn-ghost rounded px-3 py-1.5 font-mono font-mono-ltr text-xs uppercase tracking-monowide">OPEN ↗</span>
+        </a>
+
+        <!-- GitHub Row -->
+        <a href="https://github.com/mustxdev" target="_blank" rel="noreferrer" class="hairline-all rounded-md p-4 sm:p-5 flex items-center justify-between gap-4 group" style="background-color: var(--bg-elevated);">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded hairline-all flex items-center justify-center shrink-0" style="background-color: var(--bg-primary);">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-monowide block" style="color: var(--text-secondary);">GITHUB</span>
+              <span class="font-mono font-mono-ltr text-sm sm:text-base font-medium">github.com/mustxdev</span>
+            </div>
+          </div>
+          <span class="btn-ghost rounded px-3 py-1.5 font-mono font-mono-ltr text-xs uppercase tracking-monowide">OPEN ↗</span>
+        </a>
+
+        <!-- Discord Handle Row -->
+        <div class="hairline-all rounded-md p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4" style="background-color: var(--bg-elevated);">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded hairline-all flex items-center justify-center shrink-0" style="background-color: var(--bg-primary);">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 9a5 5 0 0 0-5-5h-2a5 5 0 0 0-5 5v6a5 5 0 0 0 5 5h2a5 5 0 0 0 5-5V9Z"/><circle cx="9.5" cy="12" r="1" fill="currentColor"/><circle cx="14.5" cy="12" r="1" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-monowide block" style="color: var(--text-secondary);">DISCORD</span>
+              <a href="https://discord.com/users/237237691505311744" target="_blank" rel="noreferrer" class="font-mono font-mono-ltr text-sm sm:text-base font-medium hover:underline">@mu6t</a>
+            </div>
+          </div>
+          <button 
+            id="copyDiscordBtn" 
+            type="button" 
+            onclick="copyText('mu6t', 'copyDiscordBtn')"
+            class="btn-ghost rounded px-3 py-1.5 font-mono text-xs uppercase tracking-monowide cursor-pointer"
+          >
+            <span data-i18n="copyBtn2">COPY</span>
+          </button>
         </div>
 
       </div>
@@ -1011,116 +921,7 @@
     }
 
     // -----------------------------------------------------------
-    // 5. LIVE DISCORD RICH PRESENCE ENGINE (LANYARD API)
-    // -----------------------------------------------------------
-    const DISCORD_USER_ID = '237237691505311744';
-    const discordIcons = {
-      code: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
-      music: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
-      online: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
-      offline: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>`
-    };
-
-    let activityStartTimestamp = null;
-
-    function updateDiscordIndicator(isOnline) {
-      const pulseRing = document.getElementById('discordPulseRing');
-      const statusDot = document.getElementById('discordStatusDot');
-      const avatarDot = document.getElementById('avatarCornerDot');
-
-      if (isOnline) {
-        pulseRing.classList.remove('hidden');
-        statusDot.style.opacity = '1';
-        avatarDot.style.backgroundColor = 'var(--text-primary)';
-      } else {
-        pulseRing.classList.add('hidden');
-        statusDot.style.opacity = '0.35';
-        avatarDot.style.backgroundColor = 'var(--text-secondary)';
-      }
-    }
-
-    async function fetchDiscordPresence() {
-      try {
-        const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`);
-        const json = await res.json();
-
-        if (!json.success || !json.data) {
-          throw new Error('User not monitored by Lanyard');
-        }
-
-        const data = json.data;
-        const status = (data.discord_status || 'offline').toUpperCase();
-        const isOnline = data.discord_status && data.discord_status !== 'offline';
-
-        document.getElementById('discordStatusBadge').textContent = status;
-        updateDiscordIndicator(isOnline);
-
-        const customActivity = (data.activities || []).find(a => a.type === 4);
-        document.getElementById('discordCustomStatus').textContent =
-          customActivity && customActivity.state
-            ? `// ${customActivity.state}`
-            : (isOnline ? '// Online on Discord (@mu6t)' : '// Currently offline');
-
-        const mainActivity = (data.activities || []).find(a => a.type !== 4);
-
-        if (data.listening_to_spotify && data.spotify) {
-          document.getElementById('activityTypeLabel').textContent = 'LISTENING TO // SPOTIFY';
-          document.getElementById('activityTitle').textContent = data.spotify.song;
-          document.getElementById('activityDetails').textContent = `by ${data.spotify.artist}`;
-          document.getElementById('activityState').textContent = `Album: ${data.spotify.album}`;
-          document.getElementById('activityIconContainer').innerHTML = discordIcons.music;
-          activityStartTimestamp = data.spotify.timestamps?.start || null;
-        } else if (mainActivity) {
-          const typeLabels = { 0: 'PLAYING // ACTIVITY', 1: 'STREAMING // LIVE', 2: 'LISTENING // AUDIO', 3: 'WATCHING // MEDIA' };
-          document.getElementById('activityTypeLabel').textContent = typeLabels[mainActivity.type] || 'ACTIVE // APPLICATION';
-          document.getElementById('activityTitle').textContent = mainActivity.name || 'Active';
-          document.getElementById('activityDetails').textContent = mainActivity.details || 'Running on desktop';
-          document.getElementById('activityState').textContent = mainActivity.state || 'Discord Rich Presence';
-          document.getElementById('activityIconContainer').innerHTML = discordIcons.code;
-          activityStartTimestamp = mainActivity.timestamps?.start || null;
-        } else if (isOnline) {
-          document.getElementById('activityTypeLabel').textContent = `ACTIVE // DISCORD ${status}`;
-          document.getElementById('activityTitle').textContent = 'Online on Discord';
-          document.getElementById('activityDetails').textContent = 'Available for direct messages (@mu6t)';
-          document.getElementById('activityState').textContent = `ID: ${DISCORD_USER_ID}`;
-          document.getElementById('activityIconContainer').innerHTML = discordIcons.online;
-          activityStartTimestamp = null;
-        } else {
-          document.getElementById('activityTypeLabel').textContent = 'STATUS // OFFLINE';
-          document.getElementById('activityTitle').textContent = 'System Standby';
-          document.getElementById('activityDetails').textContent = 'Leave a message on Discord (@mu6t) or Gmail';
-          document.getElementById('activityState').textContent = 'Will respond upon reconnect';
-          document.getElementById('activityIconContainer').innerHTML = discordIcons.offline;
-          activityStartTimestamp = null;
-        }
-      } catch (err) {
-        document.getElementById('discordStatusBadge').textContent = 'SYNC';
-        document.getElementById('discordCustomStatus').textContent = '// @mu6t — Waiting for Lanyard sync';
-        document.getElementById('activityTypeLabel').textContent = 'TELEMETRY // SETUP';
-        document.getElementById('activityTitle').textContent = 'Join discord.gg/lanyard';
-        document.getElementById('activityDetails').textContent = 'Join Lanyard server once with @mu6t';
-        document.getElementById('activityState').textContent = `ID: ${DISCORD_USER_ID}`;
-        document.getElementById('activityIconContainer').innerHTML = discordIcons.offline;
-        activityStartTimestamp = null;
-        updateDiscordIndicator(false);
-      }
-    }
-
-    // Live ticking elapsed timer when an activity timestamp is present
-    setInterval(() => {
-      if (!activityStartTimestamp) {
-        document.getElementById('activityTimer').textContent = '--:--:--';
-        return;
-      }
-      const diffSec = Math.max(0, Math.floor((Date.now() - activityStartTimestamp) / 1000));
-      const hrs = String(Math.floor(diffSec / 3600)).padStart(2, '0');
-      const mins = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
-      const secs = String(diffSec % 60).padStart(2, '0');
-      document.getElementById('activityTimer').textContent = `${hrs}:${mins}:${secs}`;
-    }, 1000);
-
-    // -----------------------------------------------------------
-    // 6. FULL 3-LANGUAGE TRANSLATION DICTIONARY (EN / AR / KU)
+    // 5. FULL 3-LANGUAGE TRANSLATION DICTIONARY (EN / AR / KU)
     // -----------------------------------------------------------
     const translations = {
       en: {
@@ -1140,7 +941,7 @@
         interviewQ2: 'Q: WHAT DEFINES YOUR WORK ETHIC?',
         interviewA2: 'Relentless precision. Whether configuring secure networks, balancing accounting ledgers, or shipping production code, I treat every detail as mission-critical.',
         ctaExploreSkills: 'Explore My Skills',
-        ctaConnect: 'Connect & Live Discord',
+        ctaConnect: 'Connect With Me',
         photoHint: 'UPLOAD YOUR PHOTO TO DISPLAY IN MONOCHROME',
         uploadPhotoBtn: '+ INSERT / CHANGE PHOTO',
         heroQuote: '“Ego + obsession forged every line of code, every system, and everything I have become.”',
@@ -1151,12 +952,10 @@
         stackTitle: 'Languages, DevOps & Tooling',
         stackLangHeading: 'Programming & Markup Languages',
         stackToolsHeading: 'DevSecOps, Containers & Infrastructure',
-        contactEyebrow: '[ 03 — DIRECT CHANNELS & TELEMETRY ]',
+        contactEyebrow: '[ 03 — DIRECT CHANNELS ]',
         contactTitle: 'Connect With Mustx',
         copyBtn: 'COPY',
-        copyBtn2: 'COPY',
-        discordLiveHeader: 'DISCORD // LIVE TELEMETRY',
-        discordSimLabel: 'PREVIEW LIVE PRESENCE STATES:'
+        copyBtn2: 'COPY'
       },
       ar: {
         dir: 'rtl',
@@ -1175,7 +974,7 @@
         interviewQ2: 'س: ما الذي يميز أسلوب عملك؟',
         interviewA2: 'الدقة اللامتناهية. سواء في تأمين الشبكات، أو تدقيق الحسابات المالية، أو كتابة الأكواد البرمجية، أتعامل مع كل تفصيل بأعلى درجات الاحترافية.',
         ctaExploreSkills: 'استكشف مهاراتي',
-        ctaConnect: 'تواصل وحالة ديسكورد المباشرة',
+        ctaConnect: 'تواصل معي',
         photoHint: 'ارفع صورتك الشخصية لعرضها بالأبيض والأسود',
         uploadPhotoBtn: '+ إضافة / تغيير الصورة',
         heroQuote: '«الأنا + الهوس صاغا كل سطر برمجي، وكل نظام بنيته، وكل ما أصبحت عليه اليوم.»',
@@ -1186,12 +985,10 @@
         stackTitle: 'لغات البرمجة وأدوات DevOps',
         stackLangHeading: 'لغات البرمجة وقواعد البيانات',
         stackToolsHeading: 'أدوات DevSecOps والحاويات والبنية التحتية',
-        contactEyebrow: '[ 03 — قنوات التواصل والحالة المباشرة ]',
+        contactEyebrow: '[ 03 — قنوات التواصل المباشرة ]',
         contactTitle: 'تواصل مع Mustx',
         copyBtn: 'نسخ',
-        copyBtn2: 'نسخ',
-        discordLiveHeader: 'DISCORD // الحالة المباشرة',
-        discordSimLabel: 'معاينة حالات النشاط المباشر:'
+        copyBtn2: 'نسخ'
       },
       ku: {
         dir: 'rtl',
@@ -1210,7 +1007,7 @@
         interviewQ2: 'پ: چی شێوازی کارکردنت جیادەکاتەوە؟',
         interviewA2: 'وردبینی بەردەوام. چ لە ڕێکخستنی تۆڕە پارێزراوەکان بێت، یان ژمێریاری، یان نووسینی کۆد، گرنگی تەواو بە هەموو وردەکارییەک دەدەم.',
         ctaExploreSkills: 'شارەزاییەکانم ببینە',
-        ctaConnect: 'پەیوەندی و دۆخی ڕاستەوخۆی دیسکۆرد',
+        ctaConnect: 'پەیوەندیم پێوە بکە',
         photoHint: 'وێنەکەت دابنێ بۆ پیشاندانی بە ڕەش و سپی',
         uploadPhotoBtn: '+ دانان / گۆڕینی وێنە',
         heroQuote: '«ئیگۆ + خولیا هەموو دێڕە کۆدێک، هەموو سیستەمێک و هەموو ئەوەی ئەمڕۆ پێی گەیشتووم دروست کردووە.»',
@@ -1224,9 +1021,7 @@
         contactEyebrow: '[ 03 — کەناڵەکانی پەیوەندی ]',
         contactTitle: 'پەیوەندی لەگەڵ Mustx',
         copyBtn: 'کۆپی',
-        copyBtn2: 'کۆپی',
-        discordLiveHeader: 'DISCORD // چالاکی ڕاستەوخۆ',
-        discordSimLabel: 'تاقیکردنەوەی دۆخەکانی دیسکۆرد:'
+        copyBtn2: 'کۆپی'
       }
     };
 
@@ -1262,12 +1057,10 @@
     }
 
     // -----------------------------------------------------------
-    // 7. INITIALIZE ON LOAD
+    // 6. INITIALIZE ON LOAD
     // -----------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
       setLanguage('en');
-      fetchDiscordPresence();
-      setInterval(fetchDiscordPresence, 15000);
     });
   </script>
 </body>
