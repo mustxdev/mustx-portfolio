@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUSTX — Brand Logo & Motion Reveal</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #000000;
+      --fg: #ffffff;
+      --muted: #6b7280;
+      --border: #1b1d22;
+      --surface: #0b0c0f;
+    }
+
+    body.light {
+      --bg: #f5f3ef;
+      --fg: #08090b;
+      --muted: #5a5e66;
+      --border: #d8d4ca;
+      --surface: #ece9e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: background-color 280ms ease, color 280ms ease;
+    }
+
+    /* Stage */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 40px 24px;
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .logo-wrap {
+      width: min(320px, 72vw);
+      aspect-ratio: 220 / 120;
+      position: relative;
+    }
+
+    .logo-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Mechanical piece-by-piece snap animations (After Effects precision, zero wobble) */
+    .piece {
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .play .p-m-pillar {
+      animation: snapFromBottom 520ms cubic-bezier(0.16, 1, 0.3, 1) 350ms forwards;
+    }
+    .play .p-m-fold {
+      animation: snapFromTopLeft 520ms cubic-bezier(0.16, 1, 0.3, 1) 560ms forwards;
+    }
+    .play .p-m-blade {
+      animation: snapFromBottomRight 540ms cubic-bezier(0.16, 1, 0.3, 1) 780ms forwards;
+    }
+    .play .p-x-main {
+      animation: snapFromTopRight 540ms cubic-bezier(0.16, 1, 0.3, 1) 1020ms forwards;
+    }
+    .play .p-x-lower {
+      animation: snapFromBottomLeft 480ms cubic-bezier(0.16, 1, 0.3, 1) 1240ms forwards;
+    }
+    .play .p-x-upper {
+      animation: snapFromRight 480ms cubic-bezier(0.16, 1, 0.3, 1) 1380ms forwards;
+    }
+
+    @keyframes snapFromBottom {
+      0% { opacity: 0; transform: translateY(38px); }
+      100% { opacity: 1; transform: translate(0, 0); }
+    }
+    @keyframes snapFromTopLeft {
+      0% { opacity: 0; transform: translate(-34px, -34px); }
+      100% { opacity: 1; transform: translate(0, 0); }
+    }
+    @keyframes snapFromBottomRight {
+      0% { opacity: 0; transform: translate(34px, 34px); }
+      100% { opacity: 1; transform: translate(0, 0); }
+    }
+    @keyframes snapFromTopRight {
+      0% { opacity: 0; transform: translate(36px, -36px); }
+      100% { opacity: 1; transform: translate(0, 0); }
+    }
+    @keyframes snapFromBottomLeft {
+      0% { opacity: 0; transform: translate(-28px, 28px); }
+      100% { opacity: 1; transform: translate(0, 0); }
+    }
+    @keyframes snapFromRight {
+      0% { opacity: 0; transform: translate(30px, -18px); }
+      100% { opacity: 1; transform: translate(0, 0); }
+    }
+
+    /* Single thin soft light sweep across the finished MX mark */
+    .sweep-rect {
+      opacity: 0;
+      transform: translateX(-160px);
+    }
+    .play .sweep-rect {
+      animation: lightSweep 850ms cubic-bezier(0.4, 0, 0.2, 1) 1950ms forwards;
+    }
+    @keyframes lightSweep {
+      0% { opacity: 0; transform: translateX(-150px); }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { opacity: 0; transform: translateX(320px); }
+    }
+
+    /* Wordmark mask-wipe reveal: MUST (white) + X (cool silver) */
+    .wordmark-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wordmark {
+      font-size: clamp(2.1rem, 6vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      padding-left: 0.22em;
+      line-height: 1;
+      display: inline-flex;
+      clip-path: inset(0 100% 0 0);
+      opacity: 0;
+    }
+
+    .play .wordmark {
+      animation: maskWipe 760ms cubic-bezier(0.22, 1, 0.36, 1) 2450ms forwards;
+    }
+
+    .word-must {
+      color: var(--fg);
+    }
+
+    .word-x {
+      background: linear-gradient(135deg, #c6d0e0 0%, #8c9bb3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body.light .word-x {
+      background: linear-gradient(135deg, #525866 0%, #1f232b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tagline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.62rem, 1.6vw, 0.75rem);
+      letter-spacing: 0.32em;
+      padding-left: 0.32em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .play .tagline {
+      animation: fadeUp 600ms cubic-bezier(0.16, 1, 0.3, 1) 3050ms forwards;
+    }
+
+    @keyframes maskWipe {
+      0% { opacity: 1; clip-path: inset(0 100% 0 0); }
+      100% { opacity: 1; clip-path: inset(0 0% 0 0); }
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Minimal floating controls at bottom */
+    .controls {
+      position: fixed;
+      bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      background: transparent;
+      color: var(--fg);
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--border);
+      background: rgba(128, 128, 128, 0.12);
+    }
+
+    .ctrl-btn.primary {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    .ctrl-btn.primary:hover {
+      opacity: 0.88;
+    }
+
+    /* Light-mode SVG fill adaptation */
+    body.light .fill-main { fill: url(#mx-dark-main); }
+    body.light .fill-fold { fill: url(#mx-dark-fold); }
+    body.light .fill-deep { fill: url(#mx-dark-deep); }
+  </style>
+</head>
+<body>
+  <main id="stage" class="stage play">
+    <div class="logo-wrap">
+      <svg class="logo-svg" viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MUSTX MX Monogram">
+        <defs>
+          <!-- Dark-mode metallic white & silver folds -->
+          <linearGradient id="mx-white" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#E7EAF0"/>
+          </linearGradient>
+          <linearGradient id="mx-silver-fold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#D4D9E2"/>
+            <stop offset="100%" stop-color="#7E8796"/>
+          </linearGradient>
+          <linearGradient id="mx-silver-deep" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#B8C0CE"/>
+            <stop offset="100%" stop-color="#667080"/>
+          </linearGradient>
+
+          <!-- Light-mode obsidian & graphite folds -->
+          <linearGradient id="mx-dark-main" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0B0C0F"/>
+            <stop offset="100%" stop-color="#1C1F26"/>
+          </linearGradient>
+          <linearGradient id="mx-dark-fold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4B5260"/>
+            <stop offset="100%" stop-color="#22262E"/>
+          </linearGradient>
+          <linearGradient id="mx-dark-deep" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#5B6270"/>
+            <stop offset="100%" stop-color="#2C313B"/>
+          </linearGradient>
+
+          <!-- Soft thin light sweep gradient -->
+          <linearGradient id="sweep-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+            <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+            <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+
+          <!-- Clip path matching exact MX silhouette for the light sweep -->
+          <clipPath id="mx-clip">
+            <polygon points="18,16 38,36 38,104 18,104"/>
+            <polygon points="18,16 40,16 74,64 62,80"/>
+            <polygon points="62,80 108,16 130,16 74,96"/>
+            <polygon points="122,16 144,16 202,104 180,104"/>
+            <polygon points="116,104 138,104 162,68 151,51"/>
+            <polygon points="180,16 202,16 173,60 162,43"/>
+          </clipPath>
+        </defs>
+
+        <!-- Piece-by-piece mechanical assembly -->
+        <polygon class="piece p-m-pillar fill-main" points="18,16 38,36 38,104 18,104" fill="url(#mx-white)"/>
+        <polygon class="piece p-m-fold fill-fold" points="18,16 40,16 74,64 62,80" fill="url(#mx-silver-fold)"/>
+        <polygon class="piece p-m-blade fill-main" points="62,80 108,16 130,16 74,96" fill="url(#mx-white)"/>
+        <polygon class="piece p-x-main fill-main" points="122,16 144,16 202,104 180,104" fill="url(#mx-white)"/>
+        <polygon class="piece p-x-lower fill-deep" points="116,104 138,104 162,68 151,51" fill="url(#mx-silver-deep)"/>
+        <polygon class="piece p-x-upper fill-fold" points="180,16 202,16 173,60 162,43" fill="url(#mx-silver-fold)"/>
+
+        <!-- Single thin light sweep pass -->
+        <g clip-path="url(#mx-clip)">
+          <rect class="sweep-rect" x="0" y="-30" width="54" height="180" transform="skewX(-22)" fill="url(#sweep-grad)"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="wordmark-wrap">
+      <div class="wordmark" aria-label="MUSTX">
+        <span class="word-must">MUST</span><span class="word-x">X</span>
+      </div>
+      <div class="tagline">DEVSECOPS &bull; FULL-STACK &bull; SECURITY</div>
+    </div>
+  </main>
+
+  <div class="controls">
+    <button class="ctrl-btn primary" type="button" onclick="replay()">↻ Replay</button>
+    <button class="ctrl-btn" type="button" onclick="document.body.classList.toggle('light')">Dark / Light</button>
+    <a class="ctrl-btn" href="logo.svg" download="mustx-logo.svg">Download SVG</a>
+    <a class="ctrl-btn" href="mustx-logo-reveal.mp4" download="mustx-logo-reveal.mp4">Download MP4</a>
+  </div>
+
+  <script>
+    function replay() {
+      const stage = document.getElementById('stage');
+      stage.classList.remove('play');
+      void stage.offsetWidth;
+      stage.classList.add('play');
+    }
+  </script>
+</body>
+</html>

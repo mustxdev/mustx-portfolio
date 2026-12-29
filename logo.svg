@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 120" fill="none">
+  <defs>
+    <!-- Crisp metallic paper-fold shading (matches After Effects motion-design aesthetic) -->
+    <linearGradient id="mx-white" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEEF2"/>
+    </linearGradient>
+    <linearGradient id="mx-silver-fold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4D8E0"/>
+      <stop offset="100%" stop-color="#8A92A0"/>
+    </linearGradient>
+    <linearGradient id="mx-silver-deep" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B8C0CC"/>
+      <stop offset="100%" stop-color="#6F7785"/>
+    </linearGradient>
+  </defs>
+
+  <!-- M : Left vertical pillar (angled top cut) -->
+  <polygon points="18,16 38,36 38,104 18,104" fill="url(#mx-white)"/>
+
+  <!-- M : Left descending diagonal fold (silver paper-fold depth) -->
+  <polygon points="18,16 40,16 74,64 62,80" fill="url(#mx-silver-fold)"/>
+
+  <!-- M : Center ascending blade into X interlock -->
+  <polygon points="62,80 108,16 130,16 74,96" fill="url(#mx-white)"/>
+
+  <!-- X : Main descending slash (upper-left to lower-right) -->
+  <polygon points="122,16 144,16 202,104 180,104" fill="url(#mx-white)"/>
+
+  <!-- X : Lower-left leg (silver fold tucked cleanly under main slash) -->
+  <polygon points="116,104 138,104 162,68 151,51" fill="url(#mx-silver-deep)"/>
+
+  <!-- X : Upper-right wing (crisp fold locking into top-right) -->
+  <polygon points="180,16 202,16 173,60 162,43" fill="url(#mx-silver-fold)"/>
+</svg>
