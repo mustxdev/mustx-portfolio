@@ -619,5 +619,27 @@ document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el))
 const yearEl = document.getElementById('copyrightYear');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+// Smooth in-page navigation without adding #hash to URL (so refresh always starts at top)
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener('click', (e) => {
+    const targetId = anchor.getAttribute('href').slice(1);
+    const targetEl = document.getElementById(targetId);
+    if (!targetEl) return;
+    e.preventDefault();
+    if (window.innerWidth <= 768) closeMobileDrawer();
+    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname);
+    }
+  });
+});
+
+// Always reset scroll to very top on fresh page load / reload
+window.addEventListener('pageshow', () => {
+  if (!window.location.hash) {
+    window.scrollTo(0, 0);
+  }
+});
+
 // Initialize Language
 setLanguage(currentLang);
