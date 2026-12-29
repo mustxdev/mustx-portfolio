@@ -60,6 +60,13 @@
     </a>
 
     <div class="mobile-actions">
+      <!-- Compact 1-tap Language Switcher visible directly on mobile -->
+      <div class="mobile-lang-group" role="group" aria-label="Language selection">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ar">عر</button>
+        <button type="button" class="lang-btn" data-lang="ku">کو</button>
+      </div>
+
       <button type="button" class="theme-switch" aria-label="Toggle Light and Dark Mode" aria-pressed="false">
         <span class="theme-knob">
           <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -98,6 +105,10 @@
 
         <button id="sidebarToggle" type="button" class="sidebar-toggle-btn" aria-label="Expand sidebar" aria-expanded="false">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+
+        <button id="mobileCloseBtn" type="button" class="mobile-close-btn" aria-label="Close navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 

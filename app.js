@@ -325,6 +325,7 @@ let activeProductTitle = '';
 const sidebar = document.getElementById('sidebar');
 const sidebarToggle = document.getElementById('sidebarToggle');
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileCloseBtn = document.getElementById('mobileCloseBtn');
 const mobileBackdrop = document.getElementById('mobileBackdrop');
 
 function toggleDesktopSidebar() {
@@ -349,6 +350,7 @@ function closeMobileDrawer() {
 }
 
 sidebarToggle?.addEventListener('click', toggleDesktopSidebar);
+mobileCloseBtn?.addEventListener('click', closeMobileDrawer);
 mobileMenuBtn?.addEventListener('click', () => {
   if (sidebar.classList.contains('mobile-open')) {
     closeMobileDrawer();
